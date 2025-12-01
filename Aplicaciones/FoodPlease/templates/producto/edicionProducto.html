@@ -1,0 +1,38 @@
+{% extends "../food_please_base.html"%}
+
+{%block title %} Local {%endblock %}
+
+{% block body %}
+
+<div class="row">
+    <div class="col-4">
+        <h1>Editar Producto</h1>
+        <form action="actualizar/" , method="post">{% csrf_token %}
+            <div class="form-group" style="visibility: hidden;">
+                <label for="id_producto">id_producto</label>
+                <input type="text" class="form-control" id="id_prodcto" value="{{producto.id_producto}}" readonly
+                    name="id_producto">
+
+            </div>
+            <div class="form-group">
+                <label for="nombre">nombre</label>
+                <input type="text" class="form-control" id="nombre" value="{{producto.nombre}}" placeholder=""
+                    name=nombre>
+            </div>
+            <div class="form-group">
+                <label for="descripcion">Descripcion</label>
+                <input type="text" class="form-control" id="descripcion" value="{{producto.descripcion}}"
+                    placeholder="123" name="descripcion">
+            </div>
+            <div class="form-group">
+                <label for="precio">Precio</label>
+                <input type="number" class="form-control" id="precio" value="{{producto.precio}}" placeholder="123"
+                    name="precio">
+            </div>
+            <button type="submit" class="btn btn-primary">guardar</button>
+        </form>
+    </div>
+</div>
+</div>
+
+{%endblock%}

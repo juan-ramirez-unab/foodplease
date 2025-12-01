@@ -1,0 +1,58 @@
+{% extends "../food_please_base.html"%}
+
+{%block title %} Local {%endblock %}
+
+{% block body %}
+
+
+<div class="row">
+
+    <div class="col-12">
+        <h1>Lista de Pedidos</h1>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">Id Pedido</th>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">Direccion Local</th>
+                    <th scope="col">Direccion Destino</th>
+                    <th scope="col">Repartidor</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col">Productos</th>
+                    <th scope="col">Aciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in pedidos %}
+                <tr>
+                    <th scope="row">{{p.id_pedido}}</th>
+                    <td>{{p.nombre_local}}</td>
+                    <td>{{p.direccion_orign}}</td>
+                    <td>{{p.direccion_despacho}}</td>
+                    <td>{{p.nombre_repartidor}}</td>
+                    <td>{% if p.entregado == 1 %}
+                        <p>ENTREGADO</p>
+                        {% else %}
+                        <p>PENDIENTE ENTREGA</p>
+                        {% endif %}
+                    </td>
+                    <td><a href="pedidos/listaProductos/{{p.id_pedido}}">Ver Productos</a></td>
+                    <td>
+                        {% if p.entregado != 1 %}
+
+                        <a href="pedidos/entregar/{{p.id_pedido}}" class="btn btn-info">Entregar</a>
+                        {% else %}
+                        {% endif %}
+                        <a href="pedidos/eliminar/{{p.id_pedido}}" class="btn btn-danger">Eliminar</a>
+                </tr>
+
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+{%endblock%}

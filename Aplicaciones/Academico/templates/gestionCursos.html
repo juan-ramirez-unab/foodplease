@@ -1,0 +1,39 @@
+{% extends "./base.html"%}
+
+{%block title %} Cursos {%endblock %}
+
+{% block body %}
+
+<div class="row">
+    <div class="col-6">
+        <form action="registrarCurso/" , method="post">{% csrf_token %}
+            <div class="form-group">
+                <label for="codigo">Codigo</label>
+                <input type="text" class="form-control" id="codigo" name="codigo" placeholder="intrese un codigo">
+
+            </div>
+            <div class="form-group">
+                <label for="nombre">nombre</label>
+                <input type="text" class="form-control" id="nombre" placeholder="juan" name=nombre>
+            </div>
+            <div class="form-group">
+                <label for="valor">valor</label>
+                <input type="number" class="form-control" id="valor" placeholder="123" name=valor>
+            </div>
+            <button type="submit" class="btn btn-primary">guardar</button>
+        </form>
+    </div>
+    <div class="col-6">
+
+        {% for c in cursos %}
+        <li>{{ c.codigo }} {{ c.nombre}} {{ c.valor}} <a href="edicion/{{c.codigo}}" class="btn btn-info">Editar</a> <a
+                href="eliminar/{{c.codigo}}" class="btn btn-danger">Eliminar</a></li>
+
+        {% endfor %}
+    </div>
+</div>
+
+<ul>
+</ul>
+
+{%endblock%}

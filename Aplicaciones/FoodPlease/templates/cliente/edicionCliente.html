@@ -1,0 +1,32 @@
+{% extends "../food_please_base.html"%}
+
+{%block title %} clientes {%endblock %}
+
+{% block body %}
+
+<div class="row">
+    <div class="col-4">
+        <form action="actualizar/" , method="post">{% csrf_token %}
+            <div class="form-group" style="visibility: hidden;">
+                <label for="id_cliente">id_Cliente</label>
+                <input type="text" class="form-control" id="id_cliente" value="{{cliente.id_cliente}}" readonly
+                    name="id_cliente">
+
+            </div>
+            <div class="form-group">
+                <label for="nombre">nombre</label>
+                <input type="text" class="form-control" id="nombre" value="{{cliente.nombre}}" placeholder="juan"
+                    name=nombre>
+            </div>
+            <div class="form-group">
+                <label for="direccion_despacho">Direccion Despacho</label>
+                <input type="text" class="form-control" id="direccion_despacho" value="{{cliente.direccion_despacho}}"
+                    placeholder="123" name="direccion_despacho">
+            </div>
+            <button type="submit" class="btn btn-primary">guardar</button>
+        </form>
+    </div>
+</div>
+</div>
+
+{%endblock%}

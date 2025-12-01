@@ -1,0 +1,42 @@
+{% extends "../food_please_base.html"%}
+
+{%block title %} Local {%endblock %}
+
+{% block body %}
+
+
+<div class="row">
+    <div class="col-12">
+        <h1>Lista de Productos</h1>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">Id Producto</th>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">Descripcion</th>
+                    <th scope="col">precio</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in productos %}
+                <tr>
+                    <th scope="row">{{p.id_producto}}</th>
+                    <td>{{p.nombre}}</td>
+                    <td>{{p.descripcion}}</td>
+                    <td>$CLP {{p.precio}}</td>
+
+                </tr>
+
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+        <h2>
+            Precio total:$ {{total}}
+
+        </h2>
+    </div>
+</div>
+
+{%endblock%}

@@ -1,0 +1,32 @@
+{% extends "./base.html"%}
+
+{%block title %} Cursos {%endblock %}
+
+{% block body %}
+
+<div class="row">
+    <div class="col-4">
+        <form action="academico/actualizar/" , method="post">{% csrf_token %}
+            <div class="form-group">
+                <label for="codigo">Codigo</label>
+                <input type="text" class="form-control" id="codigo" value="{{curso.codigo}}" readonly name="codigo"
+                    placeholder="intrese un codigo">
+
+            </div>
+            <div class="form-group">
+                <label for="nombre">nombre</label>
+                <input type="text" class="form-control" id="nombre" value="{{curso.nombre}}" placeholder="juan"
+                    name=nombre>
+            </div>
+            <div class="form-group">
+                <label for="valor">valor</label>
+                <input type="number" class="form-control" id="valor" value="{{curso.valor}}" placeholder="123"
+                    name=valor>
+            </div>
+            <button type="submit" class="btn btn-primary">guardar</button>
+        </form>
+    </div>
+</div>
+</div>
+
+{%endblock%}

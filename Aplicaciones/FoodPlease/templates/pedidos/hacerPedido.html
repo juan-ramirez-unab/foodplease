@@ -1,0 +1,76 @@
+{% extends "../food_please_base.html"%}
+
+{%block title %} Local {%endblock %}
+
+{% block body %}
+
+
+<div class="row">
+    <div class="col-12">
+        <h1>Hacer Pedido</h1>
+        <form action="registrar/" method="post">
+            {% csrf_token %}
+
+            <!-- LOCAL -->
+            <div class="form-group">
+                <label for="local">Seleccione Local</label>
+                <select class="form-control" id="local" name="id_local">
+                    <option value="">-- Seleccione una opción --</option>
+                    {% for l in locales %}
+                    <option value="{{ l.id_local }}">{{ l.nombre }} - {{ l.direccion_local }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <br>
+
+            <!-- CLIENTE -->
+            <div class="form-group">
+                <label for="cliente">Seleccione Cliente</label>
+                <select class="form-control" id="cliente" name="id_cliente">
+                    <option value="">-- Seleccione una opción --</option>
+                    {% for c in clientes %}
+                    <option value="{{ c.id_cliente }}">{{ c.nombre }} - {{ c.direccion_despacho }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <br>
+
+            <!-- REPARTIDOR -->
+            <div class="form-group">
+                <label for="repartidor">Seleccione Repartidor</label>
+                <select class="form-control" id="repartidor" name="id_repartidor">
+                    <option value="">-- Seleccione una opción --</option>
+                    {% for r in repartidores %}
+                    <option value="{{ r.id_repartidor }}">{{ r.nombre }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <br>
+
+            <!-- PRODUCTOS -->
+            <label>Seleccione Productos</label><br>
+            {% for p in productos %}
+            <br>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" id="producto_{{ p.id_producto }}"
+                    name="productos_seleccionados" value="{{ p.id_producto }}">
+                <label class="form-check-label" for="producto_{{ p.id_producto }}">
+                    {{ p.nombre }} - {{ p.precio }}
+                </label>
+            </div>
+            {% endfor %}
+
+            <br><br>
+
+            <button type="submit" class="btn btn-primary">Guardar</button>
+        </form>
+
+        </form>
+    </div>
+
+</div>
+
+{%endblock%}

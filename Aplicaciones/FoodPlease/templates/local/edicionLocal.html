@@ -1,0 +1,31 @@
+{% extends "../food_please_base.html"%}
+
+{%block title %} Local {%endblock %}
+
+{% block body %}
+
+<div class="row">
+    <div class="col-4">
+        <form action="actualizar/" , method="post">{% csrf_token %}
+            <div class="form-group" style="visibility: hidden;">
+                <label for="id_local">id_Local</label>
+                <input type="text" class="form-control" id="id_local" value="{{local.id_local}}" readonly
+                    name="id_local">
+
+            </div>
+            <div class="form-group">
+                <label for="nombre">nombre</label>
+                <input type="text" class="form-control" id="nombre" value="{{local.nombre}}" placeholder="" name=nombre>
+            </div>
+            <div class="form-group">
+                <label for="direccion_despacho">Direccion Local</label>
+                <input type="text" class="form-control" id="direccion_local" value="{{local.direccion_local}}"
+                    placeholder="123" name="direccion_local">
+            </div>
+            <button type="submit" class="btn btn-primary">guardar</button>
+        </form>
+    </div>
+</div>
+</div>
+
+{%endblock%}
